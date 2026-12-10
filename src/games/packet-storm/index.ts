@@ -69,6 +69,7 @@ export const createPacketStorm: GameFactory = (onHud) => {
     score = 0; hp = 100; wave = 0; toSpawn = 0; intermission = 1.4;
     combo = 1; flash = 0; over = false; record = false;
     packets.length = 0; beams.length = 0; floats.length = 0;
+    parts.length = 0; rings.length = 0;
     status = "WAVE 1 INBOUND";
     push();
   };
@@ -76,11 +77,11 @@ export const createPacketStorm: GameFactory = (onHud) => {
   const spawn = (f: Frame) => {
     const roll = Math.random();
     const type: "std" | "fast" | "tank" =
-      roll < 0.16 + wave * 0.03 ? "fast" : wave >= 2 && roll > 0.86 ? "tank" : "std";
+      roll < Math.min(0.4, 0.16 + wave * 0.03) ? "fast" : wave >= 2 && roll > 0.86 ? "tank" : "std";
     const fromTop = Math.random() < 0.6;
     const x = fromTop ? rnd(8, f.w - 8) : Math.random() < 0.5 ? -16 : f.w + 16;
     const y = fromTop ? -16 : rnd(0, f.h * 0.45);
-    const base = { std: 46, fast: 82, tank: 34 }[type] + wave * 7 + rnd(-8, 14);
+    const base = { std: 46, fast: 82, tank: 34 }[type] + Math.min(70, wave * 7) + rnd(-8, 14);
     packets.push({
       x, y,
       vx: 0, vy: 0,
@@ -249,7 +250,7 @@ export const createPacketStorm: GameFactory = (onHud) => {
           });
           f.sfx.play("zap", 0.5);
         }
-      } else if (f.pointer.pressed) {
+      } else if (f.pointer.pressed || f.taps.has(" ") || f.taps.has("enter")) {
         reset();
       }
 
@@ -648,7 +649,7 @@ export const createPacketStorm: GameFactory = (onHud) => {
         const blinkA = 0.55 + 0.45 * Math.sin(f.t * 5);
         ctx.save();
         ctx.globalAlpha = blinkA;
-        monoText(ctx, "CLICK / TAP TO REDEPLOY", w / 2, h * 0.4 + 88, 12, "rgba(232,236,241,0.8)");
+        monoText(ctx, "CLICK / TAP / SPACE TO REDEPLOY", w / 2, h * 0.4 + 88, 12, "rgba(232,236,241,0.8)");
         ctx.restore();
         if (score > best) best = score;
       }
