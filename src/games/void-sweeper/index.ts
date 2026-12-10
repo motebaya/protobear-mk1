@@ -66,6 +66,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
   let best = getHighScore("void-sweeper");
   let hull = 3;
   const maxHull = 3;
+  let runT = 0; // seconds since this run started — wave pacing must not read the page clock
   let invuln = 0;
   let fireT = 0;
   let wave = 1;
@@ -110,7 +111,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
 
   const reset = () => {
     started = false; over = false; record = false;
-    score = 0; hull = 3; invuln = 0; fireT = 0; wave = 1; spawnT = 0.5; banner = 2.2;
+    score = 0; hull = 3; invuln = 0; fireT = 0; wave = 1; runT = 0; spawnT = 0.5; banner = 2.2;
     bannerText = "WAVE 1"; weapon = null; weaponT = 0; orbital = []; orbitalT = 0;
     shield = false; slowT = 0; magnetT = 0; boss = null; kills = 0; firstBurst = true;
     bolts.length = 0; enemies.length = 0; cells.length = 0; parts.length = 0;
@@ -308,7 +309,8 @@ export const createVoidSweeper: GameFactory = (onHud) => {
         player.y = Math.max(24, Math.min(h - 24, player.y + ((ty - player.y) * 6 + ky) * dt));
 
         // ---- wave director: bosses on every fifth wave ----
-        const nextWave = 1 + Math.floor(f.t / 22);
+        runT += dt;
+        const nextWave = 1 + Math.floor(runT / 22);
         if (!boss && nextWave > wave) {
           wave = nextWave;
           banner = 2.2;
@@ -359,7 +361,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
         if (orbitalT > 0 && (orbitalT -= dt) <= 0) orbital = [];
         if (slowT > 0) slowT -= dt;
         if (magnetT > 0) magnetT -= dt;
-      } else if (over && f.pointer.pressed) {
+      } else if (over && (f.pointer.pressed || f.taps.has(" ") || f.taps.has("enter"))) {
         reset();
       }
 
@@ -600,6 +602,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
       // ---- orbital sentries ----
       if (orbitalT > 0) {
         for (const o of orbital) {
+          o.ang += dt * 2.4; // sentries circle the jet (audit: the angle was never advanced)
           const ox = player.x + Math.cos(o.ang) * 44;
           const oy = player.y + Math.sin(o.ang) * 44;
           for (let j = enemies.length - 1; j >= 0; j--) {
@@ -815,7 +818,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
         const a = 0.5 + 0.5 * Math.sin(f.t * 5);
         ctx.save();
         ctx.globalAlpha = a;
-        monoText(ctx, "CLICK / TAP TO RE-SCRAMBLE", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
+        monoText(ctx, "CLICK / TAP / SPACE TO RE-SCRAMBLE", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
         ctx.restore();
         if (score > best) best = score;
       }

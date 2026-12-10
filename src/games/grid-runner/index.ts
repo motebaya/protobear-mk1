@@ -65,6 +65,7 @@ export const createGridRunner: GameFactory = (onHud) => {
   let best = getHighScore("grid-runner");
   let dist = 0;
   let shards = 0;
+  let gatesPassed = 0; // folded into the score formula — a direct bonus was overwritten each frame
   let speed = 195;
 
   const player = { y: 0, vy: 0, r: 10, tilt: 0 };
@@ -84,7 +85,7 @@ export const createGridRunner: GameFactory = (onHud) => {
 
   const reset = () => {
     started = false; over = false; record = false;
-    score = 0; dist = 0; shards = 0; speed = 195;
+    score = 0; dist = 0; shards = 0; gatesPassed = 0; speed = 195;
     player.y = 0; player.vy = 0; player.tilt = 0;
     ghosts.length = 0; gates.length = 0; shardList.length = 0; mines.length = 0;
     debris.length = 0; rings.length = 0;
@@ -94,6 +95,7 @@ export const createGridRunner: GameFactory = (onHud) => {
 
   const die = (f: Frame) => {
     over = true;
+    score = Math.floor(dist) + shards * 25 + gatesPassed * 10;
     record = submitScore("grid-runner", score);
     f.shake(12);
     f.sfx.play("boom");
@@ -143,7 +145,7 @@ export const createGridRunner: GameFactory = (onHud) => {
         // audit 05: the crawl start read as "nothing is happening" — begin at pace
         speed = Math.min(520, 195 + dist * 0.55);
         dist += (speed * dt) / 10;
-        score = Math.floor(dist) + shards * 25;
+        score = Math.floor(dist) + shards * 25 + gatesPassed * 10;
 
         // --- tap-to-fly: every press is an impulse; holding re-impulses so
         //     both play styles feel right ---
@@ -190,7 +192,7 @@ export const createGridRunner: GameFactory = (onHud) => {
           gt.x -= speed * dt;
           if (!gt.passed && gt.x + 22 < px) {
             gt.passed = true;
-            score += 10;
+            gatesPassed += 1;
           }
           if (hitRect(gt.x, 0, 22, gt.gapY - gt.gapH / 2, px, player.y, player.r) ||
               hitRect(gt.x, gt.gapY + gt.gapH / 2, 22, h, px, player.y, player.r)) {
@@ -205,7 +207,6 @@ export const createGridRunner: GameFactory = (onHud) => {
           if (Math.hypot(s.x - px, s.y - player.y) < player.r + 11) {
             shardList.splice(i, 1);
             shards += 1;
-            score += 25;
             f.sfx.play("pickup");
           } else if (s.x < -30) shardList.splice(i, 1);
         }
@@ -222,7 +223,7 @@ export const createGridRunner: GameFactory = (onHud) => {
           player.y = Math.max(player.r, Math.min(h - player.r, player.y));
           die(f);
         }
-      } else if (over && f.pointer.pressed) {
+      } else if (over && (f.pointer.pressed || f.taps.has(" ") || f.taps.has("enter"))) {
         reset();
       }
 
@@ -448,7 +449,7 @@ export const createGridRunner: GameFactory = (onHud) => {
         const a = 0.5 + 0.5 * Math.sin(f.t * 5);
         ctx.save();
         ctx.globalAlpha = a;
-        monoText(ctx, "CLICK / TAP TO RE-RUN", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
+        monoText(ctx, "CLICK / TAP / SPACE TO RE-RUN", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
         ctx.restore();
         if (score > best) best = score;
       }
