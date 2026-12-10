@@ -59,6 +59,10 @@ const OPTIONS: DailyOption[] = [
   { sim: "purge-protocol", simName: "PURGE PROTOCOL", metric: "purged", metricLabel: "PURGED", unit: "payloads", targets: [40, 70, 110] },
   { sim: "void-sweeper", simName: "VOID SWEEPER", metric: "kills", metricLabel: "KILLS", unit: "hostiles", targets: [25, 40, 60] },
   { sim: "firewall-routing", simName: "FIREWALL ROUTING", metric: "level", metricLabel: "LEVEL", unit: "", targets: [4, 6, 8] },
+  { sim: "data-serpent", simName: "DATA SERPENT", metric: "packets", metricLabel: "PACKETS", unit: "packets", targets: [8, 14, 22] },
+  { sim: "overclock", simName: "OVERCLOCK", metric: "score", metricLabel: "SCORE", unit: "pts", targets: [2000, 4000, 6500] },
+  { sim: "signal-echo", simName: "SIGNAL ECHO", metric: "level", metricLabel: "LEVEL", unit: "", targets: [4, 6, 9] },
+  { sim: "wallbreach", simName: "WALLBREACH", metric: "bricks", metricLabel: "BRICKS", unit: "bricks", targets: [24, 44, 68] },
 ];
 
 const TIER_NAMES = ["RECON", "ASSAULT", "NIGHTMARE"];

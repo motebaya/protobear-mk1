@@ -159,12 +159,118 @@ const paintFirewall: Painter = (ctx, w, h, t, pal) => {
   }
 };
 
+/* DATA SERPENT — a worm slithering a sine route after a packet */
+const paintSerpent: Painter = (ctx, w, h, t, pal) => {
+  ctx.clearRect(0, 0, w, h);
+  const cy = h / 2;
+  ctx.fillStyle = pal.amber;
+  ctx.save();
+  ctx.translate(w * 0.86, cy + Math.sin(t * 2.2) * 6);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillRect(-4, -4, 8, 8);
+  ctx.restore();
+  for (let i = 0; i < 9; i++) {
+    const x = w * 0.78 - i * (w * 0.075);
+    const y = cy + Math.sin(t * 3 - i * 0.7) * (h * 0.22);
+    ctx.fillStyle = pal.primary;
+    ctx.globalAlpha = 1 - i * 0.09;
+    ctx.beginPath();
+    ctx.roundRect(x - 6, y - 6, 12, 12, 3);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+};
+
+/* OVERCLOCK — notes falling four lanes toward the ring line */
+const paintOverclock: Painter = (ctx, w, h, t, pal) => {
+  ctx.clearRect(0, 0, w, h);
+  const ringY = h * 0.8;
+  for (let lane = 0; lane < 4; lane++) {
+    const x = w * (0.32 + lane * 0.13);
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, ringY, 7, 0, Math.PI * 2);
+    ctx.strokeStyle = pal.primary;
+    ctx.stroke();
+    const p = ((t * 0.5 + lane * 0.27) % 1);
+    const y = p * ringY;
+    ctx.fillStyle = pal.amber;
+    ctx.beginPath();
+    ctx.moveTo(x, y + 5);
+    ctx.lineTo(x - 5, y - 3);
+    ctx.lineTo(x + 5, y - 3);
+    ctx.closePath();
+    ctx.fill();
+  }
+};
+
+/* SIGNAL ECHO — the 3x3 matrix, one node flashing in sequence */
+const paintEcho: Painter = (ctx, w, h, t, pal) => {
+  ctx.clearRect(0, 0, w, h);
+  const cell = Math.min(w * 0.16, h * 0.26);
+  const lit = Math.floor(t * 1.6) % 9;
+  for (let i = 0; i < 9; i++) {
+    const x = w * 0.62 + (i % 3 - 1) * cell;
+    const y = h / 2 + (Math.floor(i / 3) - 1) * cell;
+    const color = i < 3 ? pal.primary : i < 6 ? pal.amber : pal.hostile;
+    ctx.beginPath();
+    ctx.arc(x, y, cell * 0.32, 0, Math.PI * 2);
+    if (i === lit) {
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    } else {
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+};
+
+/* WALLBREACH — brick rows, a bouncing pulse ball, the shield paddle */
+const paintWallbreach: Painter = (ctx, w, h, t, pal) => {
+  ctx.clearRect(0, 0, w, h);
+  const bw = w * 0.11;
+  const bh = 7;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 5; c++) {
+      ctx.fillStyle = r === 0 ? pal.amber : pal.primary;
+      ctx.globalAlpha = r === 0 ? 0.9 : 0.55;
+      ctx.fillRect(w * 0.3 + c * (bw + 4), 8 + r * (bh + 4), bw, bh);
+    }
+  }
+  ctx.globalAlpha = 1;
+  const bx = w * 0.55 + Math.sin(t * 1.7) * w * 0.2;
+  const by = h * 0.55 + Math.abs(Math.sin(t * 2.6)) * -h * 0.18;
+  ctx.fillStyle = "#e8fffb";
+  ctx.beginPath();
+  ctx.arc(bx, by + h * 0.1, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = pal.primary;
+  ctx.beginPath();
+  ctx.roundRect(bx - 22, h - 12, 44, 5, 2);
+  ctx.fill();
+};
+
 const PAINTERS: Record<GameId, Painter> = {
   "packet-storm": paintPacketStorm,
   "grid-runner": paintGridRunner,
   "purge-protocol": paintPurge,
   "void-sweeper": paintSweeper,
   "firewall-routing": paintFirewall,
+  "data-serpent": paintSerpent,
+  "overclock": paintOverclock,
+  "signal-echo": paintEcho,
+  "wallbreach": paintWallbreach,
 };
 
 export function CabinetArt({ id }: { id: GameId }) {

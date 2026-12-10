@@ -51,7 +51,7 @@ export const APPS: AppDef[] = [
     id: "arcade",
     title: "TRAINING SIMS",
     glyph: "▶",
-    hint: "five offline sims",
+    hint: "nine offline sims",
     render: () => <Arcade />,
   },
   {

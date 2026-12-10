@@ -39,7 +39,11 @@ export type MusicStem =
   | "grid-runner"
   | "purge-protocol"
   | "void-sweeper"
-  | "firewall-routing";
+  | "firewall-routing"
+  | "data-serpent"
+  | "overclock"
+  | "signal-echo"
+  | "wallbreach";
 
 interface MusicStemDef {
   bpm: number;
@@ -103,6 +107,44 @@ const STEMS: Record<MusicStem, MusicStemDef> = {
     arp: [null, null, 698.5, null, 880, null, null, null, null, null, 587.3, null, null, 659.3, null, null],
     arpType: "sine",
     pad: [174.6, 220, 261.6],
+  },
+  // DATA SERPENT — slithering G-minor: a bass line that keeps changing direction
+  "data-serpent": {
+    bpm: 118,
+    bass: [98, null, null, 98, null, 116.5, null, 98, null, null, 87.3, null, 98, null, 146.8, null],
+    bassType: "triangle",
+    arp: [null, 392, null, null, 466.2, null, 392, null, null, 349.2, null, 392, null, null, 587.3, null],
+    arpType: "sine",
+    hat: 4,
+  },
+  // OVERCLOCK — E-minor at the sim's own 120 BPM so the music and the note highway share a tempo
+  "overclock": {
+    bpm: 120,
+    bass: [82.4, null, 82.4, null, 82.4, null, 82.4, 98, 82.4, null, 82.4, null, 123.5, null, 110, null],
+    bassType: "square",
+    bassFilter: 500,
+    arp: [659.3, null, 784, null, 659.3, null, 987.8, null, 659.3, null, 784, null, 1318.5, null, 987.8, null],
+    arpType: "square",
+    hat: 2,
+  },
+  // SIGNAL ECHO — sparse and patient: low pulse, answering blips
+  "signal-echo": {
+    bpm: 76,
+    bass: [73.4, null, null, null, null, null, null, null, 65.4, null, null, null, null, null, null, null],
+    bassType: "sine",
+    bassLen: 3.6,
+    arp: [null, null, null, 587.3, null, null, null, null, null, null, 440, null, null, null, null, null],
+    arpType: "sine",
+    pad: [146.8, 220, 293.7],
+  },
+  // WALLBREACH — bouncy C: a bass line that rebounds off the floor
+  "wallbreach": {
+    bpm: 126,
+    bass: [65.4, null, null, 130.8, null, null, 98, null, 65.4, null, null, 130.8, null, 146.8, null, 164.8, null],
+    bassType: "triangle",
+    arp: [523.3, null, 659.3, null, 784, null, 659.3, null, 587.3, null, 659.3, null, 880, null, 784, null],
+    arpType: "triangle",
+    hat: 4,
   },
 };
 

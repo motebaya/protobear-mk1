@@ -21,6 +21,10 @@ const TIERS: Record<GameId, TierDef> = {
   "purge-protocol": { bronze: 1000, silver: 2500, gold: 6000 },
   "void-sweeper": { bronze: 2500, silver: 8000, gold: 18000 },
   "firewall-routing": { bronze: 600, silver: 1500, gold: 3200 },
+  "data-serpent": { bronze: 300, silver: 800, gold: 1600 },
+  "overclock": { bronze: 2000, silver: 5000, gold: 10000 },
+  "signal-echo": { bronze: 400, silver: 1000, gold: 2200 },
+  "wallbreach": { bronze: 500, silver: 1300, gold: 2800 },
 };
 
 /** The medal earned for a best score, or null when none yet. */
