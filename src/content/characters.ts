@@ -127,6 +127,89 @@ export const CHARACTERS: CharacterDefinition[] = [
     scale: 1.06,
     idle: { breath: 0.75, sway: 1.5, pose: "low" },
   },
+  {
+    id: "warbear-sangar",
+    name: "WARBEAR SANGAR",
+    designation: "SENTINEL-01S",
+    description:
+      "The MK1 frame rebuilt for the sectors that shoot back. Heavier plate, a lowered " +
+      "predator stance, fangs and knuckle claws where the standard issue has none — and " +
+      "three claw scars across the chest plate that he refuses to have polished out.",
+    fur: "#4a3826",
+    furShade: "#3a2c1e",
+    innerEar: "#6e4a3a",
+    muzzle: "#8a6a4a",
+    armor: "#565a4c",
+    belt: "#4a3b28",
+    emissive: "#3ef0ff",
+    accent: "#ff5b3a",
+    weapon: "ak-cyber",
+    envId: "cyber-grid",
+    scale: 1.02,
+    idle: { breath: 1, sway: 1, pose: "ready" },
+  },
+  {
+    id: "frost-sangar",
+    name: "FROST SANGAR",
+    designation: "SENTINEL-02S",
+    description:
+      "The polar frame after a winter it barely survived. Ice-crystal spines along the " +
+      "pauldrons and back, and a greatsword of solid frost planted in the ground beside " +
+      "him — less a weapon than a warning sign written in ice.",
+    fur: "#b9c9d6",
+    furShade: "#9db2c2",
+    innerEar: "#7a8b99",
+    muzzle: "#dfe9ef",
+    armor: "#46617e",
+    belt: "#33475c",
+    emissive: "#7fd8ff",
+    accent: "#bfeaff",
+    weapon: "energy-katana",
+    envId: "frost-zone",
+    scale: 1.02,
+    idle: { breath: 1.6, sway: 0.7, pose: "ready" },
+  },
+  {
+    id: "shadow-sangar",
+    name: "SHADOW SANGAR",
+    designation: "SENTINEL-03S",
+    description:
+      "The black-ops build with the safeties removed. Twin violet energy blades grown " +
+      "straight out of the gauntlets and two dark katanas crossed on the back. The " +
+      "registry entry is a single line: do not engage, do not follow.",
+    fur: "#17181c",
+    furShade: "#101114",
+    innerEar: "#2a2430",
+    muzzle: "#26221e",
+    armor: "#0c0d11",
+    belt: "#241a33",
+    emissive: "#b366ff",
+    accent: "#8a5cf6",
+    weapon: "dual-blades",
+    envId: "shadow-domain",
+    idle: { breath: 1.15, sway: 0.35, pose: "low" },
+  },
+  {
+    id: "titan-sangar",
+    name: "TITAN SANGAR",
+    designation: "SENTINEL-00S",
+    description:
+      "The bronze prototype pushed past its original tolerances: double-layered " +
+      "pauldrons, a war hammer heavy enough to need its own rest position, and an amber " +
+      "core that runs hot enough to vent steam in the forge. The wall, angrier.",
+    fur: "#7a5222",
+    furShade: "#5f3f1a",
+    innerEar: "#6e4a3a",
+    muzzle: "#a67c42",
+    armor: "#54401e",
+    belt: "#6e5426",
+    emissive: "#ffb347",
+    accent: "#ffd58a",
+    weapon: "titan-hammer",
+    envId: "titan-forge",
+    scale: 1.1,
+    idle: { breath: 0.75, sway: 1.5, pose: "low" },
+  },
 ];
 
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id;

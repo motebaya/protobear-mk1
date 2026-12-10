@@ -216,7 +216,7 @@ export function SentinelArchive() {
             <DecodeText text="Choose your sentinel." delay={0.15} />
           </h2>
           <p className="mt-4 max-w-xl text-white/65">
-            Four guardian builds, four sector themes. Your environment choice re-themes the
+            Eight guardian builds, four sector themes. Your environment choice re-themes the
             entire Grid behind this page; drag the dais to inspect a sentinel from every angle.
           </p>
         </motion.div>
