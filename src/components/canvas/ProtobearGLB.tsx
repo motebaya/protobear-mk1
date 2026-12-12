@@ -11,6 +11,10 @@ import warbearUrl from "@/assets/models/warbear.glb";
 import frostUrl from "@/assets/models/frost.glb";
 import shadowUrl from "@/assets/models/shadow.glb";
 import titanUrl from "@/assets/models/titan.glb";
+import warbearSangarUrl from "@/assets/models/warbear-sangar.glb";
+import frostSangarUrl from "@/assets/models/frost-sangar.glb";
+import shadowSangarUrl from "@/assets/models/shadow-sangar.glb";
+import titanSangarUrl from "@/assets/models/titan-sangar.glb";
 
 /**
  * The authored MK1 — a rigged, skinned GLB from the Blender character
@@ -34,6 +38,10 @@ const URLS: Record<string, string> = {
   frost: frostUrl,
   shadow: shadowUrl,
   titan: titanUrl,
+  "warbear-sangar": warbearSangarUrl,
+  "frost-sangar": frostSangarUrl,
+  "shadow-sangar": shadowSangarUrl,
+  "titan-sangar": titanSangarUrl,
 };
 
 function GLBInstance({ url, reduced, emissive }: { url: string; reduced: boolean; emissive: string }) {
