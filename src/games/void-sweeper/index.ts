@@ -107,7 +107,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
     return parts.length ? ` // ${parts.join("+")}` : "";
   };
   const status = () => `WAVE ${wave} // HULL ${hull}/${maxHull}${effectLabel()}`;
-  const push = () => onHud({ score, best, status: status(), hp: hull / maxHull, over, record, metrics: { wave, kills } });
+  const push = () => onHud({ score, best, status: status(), hp: Math.min(1, hull / maxHull), over, record, metrics: { wave, kills } });
 
   const reset = () => {
     started = false; over = false; record = false;
@@ -589,7 +589,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
       if (flash > 0) flash -= dt;
 
       // ---- laser weapon: continuous piercing beam ----
-      if (started && !over && weapon === "laser" && f.pointer.down) {
+      if (started && !over && weapon === "laser" && (f.pointer.down || f.keys.has(" "))) {
         for (const e of enemies) {
           if (e.invuln > 0) continue;
           if (Math.abs(e.y - player.y) < e.type.r + 6 && e.x > player.x) {
@@ -716,7 +716,7 @@ export const createVoidSweeper: GameFactory = (onHud) => {
       ctx.restore();
 
       // laser beam
-      if (started && !over && weapon === "laser" && f.pointer.down) {
+      if (started && !over && weapon === "laser" && (f.pointer.down || f.keys.has(" "))) {
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
         ctx.strokeStyle = CYAN;

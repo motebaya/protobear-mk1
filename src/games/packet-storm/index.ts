@@ -77,11 +77,11 @@ export const createPacketStorm: GameFactory = (onHud) => {
   const spawn = (f: Frame) => {
     const roll = Math.random();
     const type: "std" | "fast" | "tank" =
-      roll < 0.16 + wave * 0.03 ? "fast" : wave >= 2 && roll > 0.86 ? "tank" : "std";
+      roll < Math.min(0.4, 0.16 + wave * 0.03) ? "fast" : wave >= 2 && roll > 0.86 ? "tank" : "std";
     const fromTop = Math.random() < 0.6;
     const x = fromTop ? rnd(8, f.w - 8) : Math.random() < 0.5 ? -16 : f.w + 16;
     const y = fromTop ? -16 : rnd(0, f.h * 0.45);
-    const base = { std: 46, fast: 82, tank: 34 }[type] + wave * 7 + rnd(-8, 14);
+    const base = { std: 46, fast: 82, tank: 34 }[type] + Math.min(70, wave * 7) + rnd(-8, 14);
     packets.push({
       x, y,
       vx: 0, vy: 0,

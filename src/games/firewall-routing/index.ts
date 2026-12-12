@@ -121,7 +121,7 @@ function newLevel(state: GameState, level: number) {
   state.energized = [false, false, false];
 }
 
-/** BFS the live flow from the core; returns energized state per server. */
+/** BFS the live flow from the core; returns the reached tiles and the energized state per server. */
 function computeFlow(g: GameState) {
   const seen = new Set<number>();
   const queue = [MID * COLS]; // core feeds (0, MID) from the west
@@ -144,7 +144,7 @@ function computeFlow(g: GameState) {
       }
     }
   }
-  return SERVER_ROWS.map((row) => seen.has((COLS - 1) + row * COLS));
+  return { seen, energized: SERVER_ROWS.map((row) => seen.has((COLS - 1) + row * COLS)) };
 }
 
 export const createFirewallRouting: GameFactory = (onHud) => {
@@ -159,6 +159,10 @@ export const createFirewallRouting: GameFactory = (onHud) => {
     won: false, clearedT: 0, energized: [false, false, false], prevState: "",
   };
   newLevel(state, 1);
+
+  // the frame's flow result, computed once in the logic step and reused by the render
+  let flowSeen = new Set<number>();
+  let flowServers: boolean[] = [false, false, false];
 
   // Keyboard cursor (audit A11Y-003): arrows move, Space/Enter rotates. The
   // pointer still does both in one gesture.
@@ -220,12 +224,18 @@ export const createFirewallRouting: GameFactory = (onHud) => {
         if (state.time <= 0) {
           state.time = 0;
           over = true;
+          // partial credit: servers already lit when the timer dies still pay out
+          const lit = state.energized.filter(Boolean).length;
+          if (lit > 0) score += lit * 50;
           record = submitScore("firewall-routing", score);
           f.sfx.play("gameover");
           if (record) f.sfx.play("chime");
         }
         // ---- flow ----
-        state.energized = computeFlow(state);
+        const fl = computeFlow(state);
+        state.energized = fl.energized;
+        flowSeen = fl.seen;
+        flowServers = fl.energized;
         state.energized.forEach((on, i) => {
           if (on && state.prevState[i] !== "1") f.sfx.play("pickup", 0.7);
         });
@@ -272,31 +282,8 @@ export const createFirewallRouting: GameFactory = (onHud) => {
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      const flow = started && !over ? computeFlow(state) : [false, false, false];
-      const energizedSet = new Set<number>();
-      if (started && !over) {
-        // recompute seen-set for per-tile glow (cheap at 35 tiles)
-        const seen = new Set<number>();
-        const queue = [MID * COLS];
-        seen.add(MID * COLS);
-        while (queue.length) {
-          const idx = queue.pop()!;
-          const x = idx % COLS;
-          const y = Math.floor(idx / COLS);
-          const bits = bitsOf(state.tiles[idx]);
-          for (const [dx, dy, bit, opp] of DIRS) {
-            const nx = x + dx;
-            const ny = y + dy;
-            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
-            if (!(bits & bit)) continue;
-            const nIdx = ny * COLS + nx;
-            if (seen.has(nIdx) || !(bitsOf(state.tiles[nIdx]) & opp)) continue;
-            seen.add(nIdx);
-            queue.push(nIdx);
-          }
-        }
-        for (const idx of seen) energizedSet.add(idx);
-      }
+      const flow = started && !over ? flowServers : [false, false, false];
+      const energizedSet = started && !over ? flowSeen : new Set<number>();
 
       // core (source)
       const coreX = bx - cell * 0.62;
