@@ -87,6 +87,7 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
   let flash = 0;
   let keystrokes = 0;
   let hits = 0;
+  let runT = 0; // seconds since this run started — difficulty must not read the page clock
   let speedIdx = loadSpeed();
   let pool = signaturePool(speedIdx); // rebuilt when the threat level changes
 
@@ -102,7 +103,7 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
   const reset = () => {
     started = false; over = false; record = false;
     score = 0; integrity = 3; combo = 1; spawnT = 1; flash = 0;
-    keystrokes = 0; hits = 0;
+    keystrokes = 0; hits = 0; runT = 0;
     words.length = 0; parts.length = 0; rings.length = 0;
     push();
   };
@@ -113,7 +114,6 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
     combo = Math.min(9, combo + 1);
     const gained = wd.text.length * 10 * combo;
     score += gained;
-    hits += wd.text.length;
     for (const ch of wd.text) {
       parts.push({ x: wd.x + rnd(-20, 60), y: wd.y, vx: rnd(-60, 160), vy: rnd(-140, -40), life: rnd(0.4, 0.8), ch });
     }
@@ -172,17 +172,18 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
           f.sfx.play("click");
         }
       } else if (!over) {
+        runT += dt;
         // ---- spawn ----
         spawnT -= dt;
-        const maxWords = Math.min(5, 2 + Math.floor(f.t / 25));
+        const maxWords = Math.min(5, 2 + Math.floor(runT / 25));
         if (spawnT <= 0 && words.length < maxWords) {
           words.push({
             text: pick(pool.filter((w) => !words.some((wd) => wd.text === w))) ?? pick(pool),
             typed: 0, x: w + 30, y: laneY(f),
-            speed: Math.min(84, 26 + f.t * 0.55) * SPEED_MULT[speedIdx] * rnd(0.85, 1.2),
+            speed: Math.min(84, 26 + runT * 0.55) * SPEED_MULT[speedIdx] * rnd(0.85, 1.2),
             locked: false, flash: 0,
           });
-          spawnT = Math.max(1.0, 2.6 - f.t * 0.045) * rnd(0.8, 1.25) / SPEED_MULT[speedIdx];
+          spawnT = Math.max(1.0, 2.6 - runT * 0.045) * rnd(0.8, 1.25) / SPEED_MULT[speedIdx];
         }
 
         // ---- typing ----
@@ -239,7 +240,7 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
             }
           }
         }
-      } else if (over && f.pointer.pressed) {
+      } else if (over && (f.pointer.pressed || f.taps.has("enter"))) {
         reset();
       }
 
@@ -381,15 +382,15 @@ export const createPurgeProtocol: GameFactory = (onHud) => {
         ctx.fillStyle = "rgba(8,9,12,0.72)";
         ctx.fillRect(0, 0, w, h);
         monoText(ctx, "SHIELD COLLAPSED", w / 2, h * 0.36, 26, RED, "center", 18);
-        const mins = Math.max(f.t, 1) / 60;
+        const mins = Math.max(runT, 1) / 60;
         const wpm = Math.round(hits / 5 / mins);
-        const acc = keystrokes ? Math.round((hits / keystrokes) * 100) : 100;
+        const acc = keystrokes ? Math.min(100, Math.round((hits / keystrokes) * 100)) : 100;
         monoText(ctx, `SCORE ${score}  //  ${wpm} WPM  //  ${acc}% ACC`, w / 2, h * 0.36 + 34, 14, CYAN);
         if (record) monoText(ctx, "◆ NEW RECORD ◆", w / 2, h * 0.36 + 56, 13, AMBER);
         const a = 0.5 + 0.5 * Math.sin(f.t * 5);
         ctx.save();
         ctx.globalAlpha = a;
-        monoText(ctx, "CLICK / TAP TO RE-ENGAGE", w / 2, h * 0.36 + 88, 12, "rgba(232,236,241,0.8)");
+        monoText(ctx, "CLICK / TAP / ENTER TO RE-ENGAGE", w / 2, h * 0.36 + 88, 12, "rgba(232,236,241,0.8)");
         ctx.restore();
         if (score > best) best = score;
       }

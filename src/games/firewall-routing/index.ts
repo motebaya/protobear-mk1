@@ -244,7 +244,7 @@ export const createFirewallRouting: GameFactory = (onHud) => {
           newLevel(state, state.level + 1);
           f.sfx.play("alert", 0.6);
         }
-      } else if (over && f.pointer.pressed) {
+      } else if (over && (f.pointer.pressed || rotateKey)) {
         over = false;
         record = false;
         score = 0;
@@ -503,7 +503,7 @@ export const createFirewallRouting: GameFactory = (onHud) => {
         const a = 0.5 + 0.5 * Math.sin(f.t * 5);
         ctx.save();
         ctx.globalAlpha = a;
-        monoText(ctx, "CLICK / TAP TO REBUILD", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
+        monoText(ctx, "CLICK / TAP / SPACE TO REBUILD", w / 2, h * 0.38 + 88, 12, "rgba(232,236,241,0.8)");
         ctx.restore();
         if (score > best) best = score;
       }
