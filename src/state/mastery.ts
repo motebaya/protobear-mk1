@@ -3,7 +3,7 @@ import type { GameId } from "@/content/games";
 import { medalFor, type MedalTier } from "@/state/commendations";
 
 /**
- * SIM MASTERY — the replay ladder behind the five training sims.
+ * SIM MASTERY — the replay ladder behind the nine training sims.
  *
  * A high score is a single number and a medal is one threshold; neither gives
  * a visitor a reason to come back to a sim they already like. Mastery adds a

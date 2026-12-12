@@ -58,7 +58,7 @@ export function FieldManual() {
             </h2>
             <p className="mt-4 max-w-2xl text-white/65">
               Twelve entries on the Grid, its four sentinels, its sectors, its hostiles and the
-              five training protocols. Every dossier is about a system in this build. Opening one
+              nine training protocols. Every dossier is about a system in this build. Opening one
               for the first time pays {READ_XP} XP; clearing all twelve earns the ARCHIVIST
               commendation.
             </p>

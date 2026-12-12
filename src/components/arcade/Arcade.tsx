@@ -68,6 +68,49 @@ function Emblem({ id }: { id: GameId }) {
       </svg>
     );
   }
+  if (id === "data-serpent") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
+        <path d="M6 32c6-10 12 4 18-4s10-8 14-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <rect x="36" y="10" width="7" height="7" transform="rotate(45 39.5 13.5)" style={{ fill: "var(--pb-amber)" }} />
+        <circle cx="10" cy="30" r="1.8" fill="#08090c" />
+      </svg>
+    );
+  }
+  if (id === "overclock") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
+        <path d="M10 4v30M19 4v30M28 4v30M37 4v30" stroke="currentColor" strokeWidth="2" opacity="0.55" />
+        <path d="M4 36h40" style={{ stroke: "var(--pb-amber)" }} strokeWidth="2.5" />
+        <path d="M19 12l4 6h-8z" style={{ fill: "var(--pb-amber)" }} />
+        <path d="M28 22l4 6h-8z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (id === "signal-echo") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="24" cy="12" r="4" style={{ fill: "var(--pb-amber)" }} />
+        <circle cx="36" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="12" cy="24" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="24" cy="24" r="4" fill="currentColor" />
+        <circle cx="36" cy="24" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="12" cy="36" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="24" cy="36" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="36" cy="36" r="4" fill="none" style={{ stroke: "var(--pb-amber)" }} strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (id === "wallbreach") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
+        <path d="M6 8h10v6H6zM18 8h10v6H18zM30 8h10v6H30zM12 17h10v6H12zM24 17h10v6H24z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="24" cy="32" r="3.5" style={{ fill: "var(--pb-amber)" }} />
+        <path d="M12 42h24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
       <path d="M14 8h-6v32h6M34 8h6v32h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -281,7 +324,7 @@ export function Arcade() {
             <DecodeText text="The Grid doesn't sleep." delay={0.15} />
           </h2>
           <p className="mt-4 max-w-xl text-white/65">
-            Five field sims, streamed straight from MK1&apos;s neuro-helm. Fully offline —
+            Nine field sims, streamed straight from MK1&apos;s neuro-helm. Fully offline —
             the simulator runs on your machine, not ours. High scores persist on this terminal.
           </p>
         </motion.div>

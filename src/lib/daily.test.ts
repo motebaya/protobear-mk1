@@ -49,7 +49,7 @@ describe("dailyChallenge", () => {
     for (let d = 0; d < 120; d++) {
       const key = `2027-01-${String(d + 1).padStart(2, "0")}`;
       const ch = dailyChallenge(key);
-      expect(["packet-storm", "grid-runner", "purge-protocol", "void-sweeper", "firewall-routing"]).toContain(ch.sim);
+      expect(["packet-storm", "grid-runner", "purge-protocol", "void-sweeper", "firewall-routing", "data-serpent", "overclock", "signal-echo", "wallbreach"]).toContain(ch.sim);
       expect(ch.target).toBeGreaterThan(0);
       expect(ch.xp).toBeGreaterThan(0);
       expect(ch.objective).toContain(String(ch.target));

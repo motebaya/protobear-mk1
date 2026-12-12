@@ -14,6 +14,10 @@ import { createGridRunner } from "@/games/grid-runner";
 import { createPurgeProtocol } from "@/games/purge-protocol";
 import { createVoidSweeper } from "@/games/void-sweeper";
 import { createFirewallRouting } from "@/games/firewall-routing";
+import { createDataSerpent } from "@/games/data-serpent";
+import { createOverclock } from "@/games/overclock";
+import { createSignalEcho } from "@/games/signal-echo";
+import { createWallbreach } from "@/games/wallbreach";
 
 const FACTORIES: Record<GameId, GameFactory> = {
   "packet-storm": createPacketStorm,
@@ -21,6 +25,10 @@ const FACTORIES: Record<GameId, GameFactory> = {
   "purge-protocol": createPurgeProtocol,
   "void-sweeper": createVoidSweeper,
   "firewall-routing": createFirewallRouting,
+  "data-serpent": createDataSerpent,
+  "overclock": createOverclock,
+  "signal-echo": createSignalEcho,
+  "wallbreach": createWallbreach,
 };
 
 const INITIAL_HUD: GameHud = { score: 0, best: 0, status: "", over: false, record: false };
